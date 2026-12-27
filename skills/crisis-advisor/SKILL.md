@@ -4,7 +4,7 @@ description: Host a short text strategy game in which the player advises a ruler
 license: MIT
 compatibility: Requires Python 3.8+ and permission to run a local script. No network access or packages needed.
 metadata:
-  version: "1.4.2"
+  version: "1.4.3"
 ---
 
 # Crisis Advisor
@@ -92,6 +92,10 @@ If your client has a tool for multiple-choice questions, you can use it for the 
 
 Play in the player's language. Translate everything you show, and keep the invented names, the numbers and the option letters. Use the same words for certainty as the original: "we do not know" must not become "probably not". Pass guesses to the script in English.
 
+**Say who is meant.** If "he", "she", "it", "they", "this" or "neither" could point to more than one person, country or report, repeat the name or title instead. This matters most where a text opens with a pronoun: an answer, an objection, a quotation in the debrief. Clarify only with what the script has already shown the player. If the script itself is unclear, keep its wording and do not guess.
+
+**Say whose side a person is on.** When a person first appears, add the side and the country in brackets, in the player's language: "the general (our side, COUNTRY)", "the foreign minister (their side, COUNTRY)", in Russian «генерал (с нашей стороны, СТРАНА)». For an outsider, write "third party" and the country, if the script names one. Use the invented country names until the reveal and the real ones after it. Do this again if a later stage brings in someone with the same title from another country. Take the side only from the script: if it does not say, leave the brackets out. The ruler needs none. These brackets are the only thing you may add to the script's text.
+
 Keep dates and times as written: "night of 9 May" must not become "the night before 10 May". Do not add translator's notes or quote the original.
 
 The player sees a game, not its files. Do not mention a file, a case file or a dossier to them. Say "at the end of the game", or call the last part the debrief, in Russian «разбор».
@@ -102,7 +106,7 @@ If you notice a slip in something you have already shown, correct it only if it 
 
 Show the whole debrief, including the sources and the labels **Documented**, **Disputed** and **Unknown**. They separate what is recorded from what historians argue about and what nobody can know. A lever marked **Hypothesis** is the game's own guess. Present it as one, never as a finding.
 
-Some debriefs have a part on what was misreported or misjudged. If the player relied on such a report, say so plainly, and say that the ruler had been told the same. If there is no such part, the sources used for it did not settle the question. It does not mean that every report was true.
+Some debriefs have a part on what was misreported or misjudged. If the player relied on such a report, say so plainly, name the report and who made it, and say that the ruler had been told the same. If there is no such part, the sources used for it did not settle the question. It does not mean that every report was true.
 
 The debrief ends with a duel against an AI model that forecast the same crisis, and with a path to a result card. If your client can show or send image files, show the card. Otherwise give the player its path. The card holds no spoilers, so they can post it.
 

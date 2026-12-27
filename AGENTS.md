@@ -57,13 +57,20 @@ Copy the structure of an existing file in `cases/`.
 2. **Change names and withhold dates, but do not change facts.** Invented names should not hint at the region. Round off numbers that would identify the crisis.
 3. **Show only what the ruler's side could know at that moment.** Everything learned later goes into `hidden`. If a source says that the ruler was misinformed, write the report as he received it, without a hint that it is wrong, and correct it in `misjudged`. The same field is for overconfidence and wrong estimates on either side. `told` quotes words from a briefing or an answer, and `seal.py` checks that they are there. Do not invent a deception: leave the field out if no source describes one.
    The player is an adviser, not the ruler. Write "we" and "our" for the country and name the ruler by title: "our envoy", "the President's inauguration". Only the ruler's objections say "you" to the player. `seal.py` checks this.
-4. **Include signals in both directions** at each stage. If a reader can tell the ending from the tone, rewrite it.
-5. **Offer options that a serious adviser could defend.** Each needs an objection and an `echo` that says what the record shows. If the record is silent, say so. At every stage at least one option must use, threaten or prepare force, and at least one must not. Mark the first kind with `"force": true`; `seal.py` checks this. Make both kinds equally serious, with objections of equal weight.
-6. **Label every explanation**: `documented`, `disputed` or `unknown`. An outcome that followed an action was not necessarily caused by it.
-7. **Add one or two levers**: what moved events or could have moved them, by whom, and in which direction. Include what raised the risk or paid off as well as what lowered it, and say so when a lever works both ways. Mark a lever `documented` or `disputed` only if a listed source says so. If you see it only with hindsight, mark it `hypothesis`. Pick the ones that matter most: the player wants a page, not a treatise.
-8. **List only sources you have read**, and check each number against them.
-9. **Try it on someone who has not seen the file**, a person or an agent, and ask when they recognised the crisis.
-10. **Record the AI opponent** with `tools/rival.py`. Its docstring explains how. Do it again for a case whose briefings or answers have changed. Do not touch up its forecasts.
+4. **Make it clear who is meant and whose side they are on.** Hosts translate the text, and in many languages countries, armies and people share the same pronouns.
+   - Name the country of a foreign ruler, general, envoy or minister: "COUNTRY's general", not "the general". Write "our" for our own: "our chief of staff".
+   - If two people hold the same office, name the country or place each time: "COUNTRY's governor", "the governor of the city".
+   - Do not open a question, an answer, an option, an objection or an `echo` with "he", "she", "it" or "they" for a person or a country, unless the line just before it, the question or the option, names only one candidate. Write "COUNTRY will ask", not "They will ask".
+   - A `told` quotation must make sense alone, because the debrief shows it without the question. Not "The minister thinks so", but what the minister thinks. Change the briefing or answer and `told` together.
+   - Look at the nearest noun before each pronoun. In "The newspapers say that they hate us", it is the newspapers that hate us. If the wrong reading is possible, repeat the name.
+   - If the sources do not say who is meant, do not guess: find out or leave it out.
+5. **Include signals in both directions** at each stage. If a reader can tell the ending from the tone, rewrite it.
+6. **Offer options that a serious adviser could defend.** Each needs an objection and an `echo` that says what the record shows. If the record is silent, say so. At every stage at least one option must use, threaten or prepare force, and at least one must not. Mark the first kind with `"force": true`; `seal.py` checks this. Make both kinds equally serious, with objections of equal weight.
+7. **Label every explanation**: `documented`, `disputed` or `unknown`. An outcome that followed an action was not necessarily caused by it.
+8. **Add one or two levers**: what moved events or could have moved them, by whom, and in which direction. Include what raised the risk or paid off as well as what lowered it, and say so when a lever works both ways. Mark a lever `documented` or `disputed` only if a listed source says so. If you see it only with hindsight, mark it `hypothesis`. Pick the ones that matter most: the player wants a page, not a treatise.
+9. **List only sources you have read**, and check each number against them.
+10. **Try it on someone who has not seen the file**, a person or an agent, and ask when they recognised the crisis.
+11. **Record the AI opponent** with `tools/rival.py`. Its docstring explains how. Do it again for a case whose briefings or answers have changed. Do not touch up its forecasts.
 
 To propose a case without giving it away, open a pull request in the repository of the cases. In an issue here, describe it by its type only.
 

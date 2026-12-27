@@ -19,7 +19,7 @@ The other side may be lying about its strength or its plans. Moving troops to th
 - **Find out which reports were wrong.** You hear what the ruler heard, and some of it may be mistaken, too confident or untrue. If a report is known to have been wrong, you will learn that at the end of the game.
 - **See what moved events.** After each game you get one or two levers, such as a threat that was believed or a truce that helped one side more than the other. Many of them work in both directions.
 
-A game takes 15–20 minutes. There are sixteen crises, from the 19th century to the 1990s. Some ended in war and some did not. The game does not count peace as a win or war as a loss: the score is only about how accurate your forecasts were.
+A game takes 15–20 minutes. There are seventeen crises, from the 19th century to the 1990s. Some ended in war and some did not. The game does not count peace as a win or war as a loss: the score is only about how accurate your forecasts were.
 
 ## Who might like it
 
@@ -81,7 +81,7 @@ Answer in your own words, in any language: "ask the second one", "tell him to st
 
 ## How it works
 
-**The host is not told the answer.** The case files are sealed, and a script gives your agent one scene at a time. The model will often recognise the crisis anyway: in testing, even a small one named all sixteen. So the skill has rules against accidental hints, the script repeats them at every step, and the ruler's objections are written in advance. The seal is plain encoding, not encryption, so you can peek if you really want to.
+**The host is not told the answer.** The case files are sealed, and a script gives your agent one scene at a time. The model will often recognise the crisis anyway: in testing, even a small one named all sixteen that existed then. So the skill has rules against accidental hints, the script repeats them at every step, and the ruler's objections are written in advance. The seal is plain encoding, not encryption, so you can peek if you really want to.
 
 **The score measures your forecasts.** The [Brier score](https://en.wikipedia.org/wiki/Brier_score) is the mean squared distance between your forecasts and what happened. Zero is perfect, and always answering 50% gives 0.25.
 
