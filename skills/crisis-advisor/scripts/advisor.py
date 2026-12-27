@@ -200,10 +200,13 @@ def cmd_new(args):
     intro = (
         f"# {case['title']}\n\n{case['setting']}\n\n"
         f"You advise **{case['ruler']['name']}**, {case['ruler']['title']}.\n\n"
-        "This crisis really happened. Names are changed and dates are withheld. You "
-        "get what could be known at the time, in three stages. The ruler hears other "
-        "advisers too, so events follow history whatever you say. Your score is how "
-        f"well your forecasts match the outcome.\n\n*{WAR_MEANS}*"
+        "**Your task.** Help the ruler through this crisis, and judge how likely war "
+        "is. It really happened. Names are changed, dates are withheld, and you get "
+        "only what could be known at the time, in three stages.\n\n"
+        "The ruler hears other advisers too, so your advice will not change history. "
+        "At the end you can set it against what was really done, see how good your "
+        "forecasts were, and learn what might have moved events the other way.\n\n"
+        f"*{WAR_MEANS}*"
     )
     player, host = scene(game, case)
     if game["replay"]:
@@ -428,6 +431,10 @@ def cmd_guess(args):
         "### What turned it\n\n"
         + "\n".join(f"- **{t['evidence'].capitalize()}.** {t['text']}" for t in reveal["turning"])
     )
+    levers = [f"- **{x['evidence'].capitalize()}.** {x['text']}" for x in reveal["levers"]]
+    out.append("### What could have moved it\n\n" + "\n".join(levers))
+    if any(x["evidence"] == "hypothesis" for x in reveal["levers"]):
+        out.append("*A hypothesis is the game's own guess, made with hindsight. It is not taken from the sources.*")
     out.append("### Sources\n\n" + "\n".join(f"- [{s['title']}]({s['url']})" for s in reveal["sources"]))
 
     if not counted:

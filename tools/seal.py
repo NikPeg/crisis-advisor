@@ -18,6 +18,7 @@ sys.path.insert(0, str(ROOT / "skills" / "crisis-advisor" / "scripts"))
 import advisor  # noqa: E402
 
 LABELS = {"documented", "disputed", "unknown"}
+LEVER_LABELS = {"documented", "disputed", "hypothesis"}
 
 
 def shown_before_reveal(case):
@@ -62,6 +63,9 @@ def problems(case):
         yield "the real name of the crisis does not count as recognising it"
     if not {t["evidence"] for t in reveal["turning"]} <= LABELS:
         yield f"evidence must be one of {sorted(LABELS)}"
+    levers = reveal.get("levers", [])
+    if not 1 <= len(levers) <= 2 or not {x["evidence"] for x in levers} <= LEVER_LABELS:
+        yield f"a case has one or two levers, each marked as one of {sorted(LEVER_LABELS)}"
     if not reveal["sources"]:
         yield "no sources"
 

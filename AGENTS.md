@@ -18,6 +18,7 @@ Players clone this repository and read its commits, and agents recognise most of
 - `skills/crisis-advisor/scripts/advisor.py`: the engine. Standard library only, Python 3.8+.
 - `skills/crisis-advisor/assets/cases/*.case`: sealed cases, generated. Do not edit them.
 - `skills/crisis-advisor/scripts/card.py`: draws the result card.
+- `LIMITS.md`: what the score and the facts can be trusted for.
 - `cases/*.json`: the readable sources of the cases. They are in a separate repository, because installing a plugin copies this one whole, and they are ignored by git here.
 - `tools/seal.py`: checks the cases and seals them. Without the sources it checks the sealed copies.
 - `tools/rival.py`: records the forecasts of the AI opponent.
@@ -46,9 +47,10 @@ Copy the structure of an existing file in `cases/`.
 4. **Include signals in both directions** at each stage. If a reader can tell the ending from the tone, rewrite it.
 5. **Offer options that a serious adviser could defend.** Each needs an objection and an `echo` that says what the record shows. If the record is silent, say so.
 6. **Label every explanation**: `documented`, `disputed` or `unknown`. An outcome that followed an action was not necessarily caused by it.
-7. **List only sources you have read**, and check each number against them.
-8. **Try it on someone who has not seen the file**, a person or an agent, and ask when they recognised the crisis.
-9. **Record the AI opponent** with `tools/rival.py`. Its docstring explains how. Do not touch up its forecasts.
+7. **Add one or two levers**: who could have moved the outcome, and how. Mark a lever `documented` or `disputed` only if a listed source says so. If you see it only with hindsight, mark it `hypothesis`. Pick the ones that matter most: the player wants a page, not a treatise.
+8. **List only sources you have read**, and check each number against them.
+9. **Try it on someone who has not seen the file**, a person or an agent, and ask when they recognised the crisis.
+10. **Record the AI opponent** with `tools/rival.py`. Its docstring explains how. Do not touch up its forecasts.
 
 Without access to the sources, propose a case in an issue by its type and sources only, or send the file to the maintainer privately.
 

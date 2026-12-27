@@ -4,7 +4,7 @@ description: Host a short text strategy game in which the player advises a ruler
 license: MIT
 compatibility: Requires Python 3.8+ and permission to run a local script. No network access or packages needed.
 metadata:
-  version: "1.1.0"
+  version: "1.2.0"
 ---
 
 # Crisis Advisor
@@ -91,7 +91,7 @@ Play in the player's language. Translate everything you show, and keep the inven
 
 ## The reveal
 
-Show the whole file, including the sources and the labels **Documented**, **Disputed** and **Unknown**. They separate what is recorded from what historians argue about and what nobody can know.
+Show the whole file, including the sources and the labels **Documented**, **Disputed** and **Unknown**. They separate what is recorded from what historians argue about and what nobody can know. A lever marked **Hypothesis** is the game's own guess. Present it as one, never as a finding.
 
 The file ends with a duel against an AI model that forecast the same crisis, and with a path to a result card. If your client can show or send image files, show the card. Otherwise give the player its path. The card holds no spoilers, so they can post it.
 

@@ -1,14 +1,35 @@
 # Crisis Advisor
 
-A text strategy game for AI coding agents. You advise a ruler in a crisis that really happened, under changed names. You say how likely war is. Then the file is opened, and you see what happened and how good your forecast was.
+Two countries are close to war, and you advise one of the rulers. You ask questions, say what to do and judge how likely war is. The names are invented, but the crisis really happened. At the end you find out which one it was and how it ended.
+
+You play in a chat with your AI agent, such as Claude Code. The agent hosts the game and speaks for the ruler, and you do the thinking.
 
 ![A shortened game: the one-line install, a briefing, a question, advice, a forecast of 50%, and the result card](docs/demo.gif)
 
-Works in **Claude Code**, **Codex**, **Antigravity**, **OpenCode** and other agents that read skills. It needs Python 3.8+ and nothing else: no API keys, no packages, no network.
+## Why play
 
-A game takes 15–20 minutes. There are sixteen crises, from the 19th century to the 1990s. Some ended in war and some did not. After each one you see how you did against an AI that forecast the same crisis, and you get a picture of the result that gives nothing away.
+Once a war has started, it is easy to say that everyone should have seen it coming. Here you have to say it before you know the ending, with only what the ruler's side knew at the time.
+
+The question behind the game is when a quarrel between states turns into a war, and what could have stopped it. You get at it in three ways:
+
+- **Forecast.** Give the chance of war three times as the crisis unfolds. This is your score. Claude has forecast the same crises, so you can try to beat it.
+- **Advise.** Look for a way through the crisis. Your advice will not change history, but at the end you can set it against what the ruler really did.
+- **See what could have been moved.** After each game you get one or two levers, such as a truce that somebody checks, or a way to back down without losing face.
+
+A game takes 15–20 minutes. There are sixteen crises, from the 19th century to the 1990s. Some ended in war and some did not.
+
+## Who might like it
+
+- People who love history but usually know how the story ends.
+- People who follow politics and want to test their instincts where there is a right answer.
+- Forecasters who want to practise giving honest percentages.
+- Teachers of history or international relations who need a short case to argue about in class.
+
+You do not need to know any history to play. If you recognise the crisis, that game stays out of your record.
 
 ## Install
+
+You need Python 3.8 or newer. The game itself needs no packages, API keys or network.
 
 ### Claude Code
 
@@ -28,9 +49,9 @@ npx skills add NikPeg/crisis-advisor
 
 The [skills](https://github.com/vercel-labs/skills) tool asks which of your agents should get the game. It needs Node.js.
 
-### Codex, Antigravity and OpenCode, by hand
+### By hand
 
-All three read skills from `~/.agents/skills`, so one copy serves them all:
+Codex, Antigravity, OpenCode, Cursor, GitHub Copilot CLI and Gemini CLI all read skills from `~/.agents/skills`, so one copy serves them all:
 
 ```bash
 git clone https://github.com/NikPeg/crisis-advisor.git
@@ -42,38 +63,32 @@ To install it for one project only, copy the folder to `.agents/skills/` in that
 
 ## Play
 
-| Client | Start |
+Say "let's play Crisis Advisor". That should work in any agent that reads skills. Some also have a command:
+
+| Client | Command |
 |---|---|
-| Claude Code | `/crisis-advisor:crisis-advisor` as a plugin, `/crisis-advisor` as a copied skill |
+| Claude Code, plugin | `/crisis-advisor:crisis-advisor` |
+| Claude Code, copied skill | `/crisis-advisor` |
 | Codex | `$crisis-advisor` |
 | Antigravity | `/crisis-advisor` |
-| OpenCode | "Let's play Crisis Advisor" |
-| Any | "Let's play Crisis Advisor" |
+| Cursor | `/crisis-advisor` |
+| OpenCode, GitHub Copilot CLI, Gemini CLI | just ask |
 
 Answer in your own words, in any language: "ask the second one", "tell him to stall", "about 40%". You can stop at any point and say "continue the crisis" later. Ask for "my record" to see your scores.
 
 ## How it works
 
-**The host is not told the answer.** Your agent runs the game, but the case files are sealed, and a script hands over one scene at a time. A strong model will often recognise the crisis anyway: in testing, even a small one named all sixteen. So the skill gives it rules against involuntary hints, the script repeats them at every step, and the objections come from the script, not from the model. The seal is plain encoding, not encryption. It prevents accidents, not cheating.
+**The host is not told the answer.** The case files are sealed, and a script gives your agent one scene at a time. The model will often recognise the crisis anyway: in testing, even a small one named all sixteen. So the skill has rules against accidental hints, the script repeats them at every step, and the ruler's objections are written in advance. The seal is plain encoding, not encryption, so you can peek if you really want to.
 
-**Your advice does not change history.** The ruler hears you out, objects, and then does what the real one did. Nobody knows what your plan would have led to, and the game does not pretend to. At the end it sets your advice against what was actually tried.
+**The score measures your forecasts.** The [Brier score](https://en.wikipedia.org/wiki/Brier_score) is the mean squared distance between your forecasts and what happened. Zero is perfect, and always answering 50% gives 0.25.
 
-**Your forecast is what gets scored.** You give the chance of war three times. The [Brier score](https://en.wikipedia.org/wiki/Brier_score) is the mean squared distance from the outcome: 0 is perfect, and always answering 50% gives 0.25. If you recognise the crisis, the game does not go into your record.
+**You play against Claude Haiku 5.5.** It read the same briefings in advance and was told to judge by the text alone. When asked separately, it recognised every crisis, so it may have had an edge. Its mean Brier score is still only 0.21, a little better than a coin.
 
-**You play against Claude.** Claude Haiku 5.5 read the same briefings in advance and gave its own three forecasts, stage by stage. It was told to judge by the text alone. Asked separately, it recognised every crisis, so it may have had an edge. Even so, its mean Brier score is 0.21, not much better than a coin. The duel counts only if you did not recognise the crisis.
+**You can post the result card.** It shows your score and how close each forecast came to the truth. It does not show which way you leaned, what happened or which crisis it was. Cards are saved in `~/.crisis-advisor/cards`, as a PNG if your computer can make one and as an SVG if not.
 
-**The card is safe to post.** It shows the score and how close each forecast came to the truth, but not which way you leaned, what happened or which crisis it was. It is saved in `~/.crisis-advisor/cards` as a PNG if your computer has a tool to make one (macOS does; elsewhere Chrome, Edge or `rsvg-convert` will do), and as an SVG otherwise.
+**Explanations are labelled.** *Documented*, *disputed* and *unknown* tell you how firm each one is. *Hypothesis* marks the game's own guess about what could have changed the outcome. The sources are listed at the end of every game.
 
-**Causes carry a label.** The reveal marks each explanation as *documented*, *disputed* or *unknown*, and lists its sources.
-
-## Limits
-
-- Sixteen crises is a small set, picked by hand. Your score says how you did on these cases, not how well you would forecast the next war.
-- The facts in the briefings come from the listed sources, many of which are encyclopaedia articles. The characters' lines, and some of the judgments your advisers offer, were written for the game.
-- The AI's forecasts were recorded once, by one model. Another run would give other numbers.
-- If you know diplomatic history well, you will recognise some of the crises. Those games are scored for you but stay out of your record.
-- The author of each briefing knew the ending. Both kinds of signal are included on purpose, but some hindsight may have slipped in, and the last stage of a crisis is often easier to call than the first.
-- The three forecasts within a crisis share one outcome, so they are not three independent tests.
+The game has [limits](LIMITS.md): what your score can and cannot tell you, and where the facts come from.
 
 ## Your data
 
@@ -81,10 +96,7 @@ The unfinished game and your record stay on your computer in `~/.crisis-advisor`
 
 ## Contributing
 
-> [!WARNING]
-> The readable cases are full of spoilers, so they are kept out of this repository.
-
-See [AGENTS.md](AGENTS.md) for the layout, the rules for writing a case and the checks.
+See [AGENTS.md](AGENTS.md) for the layout, the rules for writing a case and the checks. The readable cases are full of spoilers, so they are kept out of this repository.
 
 ## More from the author
 

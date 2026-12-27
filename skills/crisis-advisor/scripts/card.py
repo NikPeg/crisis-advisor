@@ -21,6 +21,30 @@ PALETTES = [
     ["#2a6a63", "#46877b", "#7aa997", "#c5d49b", "#9fbf7a", "#77a561", "#56884f", "#3c6a43"],
 ]
 
+# QR code of https://github.com/NikPeg/crisis-advisor, one hexadecimal number per row of 29.
+# The address never changes, so the code is stored instead of an encoder.
+QR = """
+    1fc1917f 10462541 1755565d 1755fa5d 1758575d 1050a141 1fd5557f 00147000
+    17ccea7c 05a39771 08e3f810 1628630a 1d49ee0c 021e5df1 1768b99c 1abc33f2
+    1fe30aac 1e1c86f5 1368fd74 162b81c2 14c27bf7 001e111f 1fc03f5c 105a6712
+    175b09f7 175edf0f 175f37fe 104781aa 1fd03a74
+""".split()
+
+
+def qr(x, y, module):
+    """The code on a white square with the quiet border of four modules it needs."""
+    dark = "".join(
+        f"M{x + (4 + column) * module} {y + (4 + row) * module}h{module}v{module}h-{module}z"
+        for row, bits in enumerate(QR)
+        for column in range(29)
+        if int(bits, 16) >> (28 - column) & 1
+    )
+    side = 37 * module
+    return (
+        f'<rect x="{x}" y="{y}" width="{side}" height="{side}" fill="{PAPER}"/>'
+        f'<path d="{dark}" fill="#000000" shape-rendering="crispEdges"/>'
+    )
+
 
 def outline(cx, cy, radius, waves):
     points = []
@@ -99,8 +123,10 @@ def svg(title, closeness, score, headline, note):
             parts.append(f'<rect x="56" y="{y}" width="{390 * value / 100:.0f}" height="22" rx="3" fill="#ffc95c"/>')
         parts.append(text(464, y + 19, 21, f"{value:.0f}%", weight=700))
     parts += [
-        text(56, 528, 21, f"Brier score {score:.2f} (0 is perfect, 0.25 is a coin flip)", opacity=0.8),
-        text(56, 582, 21, "github.com/NikPeg/crisis-advisor", weight=700),
+        qr(56, 492, 3),
+        text(188, 522, 21, f"Brier score {score:.2f}", opacity=0.8),
+        text(188, 550, 19, "0 is perfect, 0.25 is a coin flip", opacity=0.7),
+        text(188, 594, 21, "github.com/NikPeg/crisis-advisor", weight=700),
         "</svg>",
     ]
     return "".join(parts)
