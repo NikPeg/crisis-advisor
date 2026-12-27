@@ -11,6 +11,7 @@
 
 ## What the file tells you after the game
 
+- **You can check the texts yourself.** The readable sources of all the cases, with the history of their edits, are in [crisis-advisor-cases](https://github.com/NikPeg/crisis-advisor-cases). They give away every crisis, so play first. To see that the game uses the same texts, clone them into `cases/` and run `python3 tools/seal.py --check`: it names every copy that differs.
 - **It was written by people who knew the ending.** Both kinds of signal are included on purpose, but some hindsight may have slipped in. The last stage of a crisis is often easier to call than the first.
 - **Every case has levers because the format asks for them.** That can make events look easier to steer than they were. Most levers are marked as hypotheses, and nobody can rerun the crisis to check them. The game does not collect cases where the same lever was used and changed nothing.
 - **Wrong reports were looked for afterwards, and not equally hard in every case.** Some briefings repeat an error because the ruler was given it. A file without a note on this may still contain errors. A wrong report in a file does not show that it caused what followed: rulers are misinformed in crises of both kinds.

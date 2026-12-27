@@ -45,7 +45,7 @@ python3 tools/seal.py
 python3 -m unittest discover tests
 ```
 
-Get the sources first, if you have access: `git clone git@github.com:NikPeg/crisis-advisor-cases.git cases`. A changed case needs two commits, one in each repository.
+Get the sources first: `git clone https://github.com/NikPeg/crisis-advisor-cases.git cases`. A changed case needs two commits, one in each repository.
 
 Run both checks after any change to a case. `seal.py` rejects a case if a real name or a year is visible before the reveal.
 
@@ -64,7 +64,7 @@ Copy the structure of an existing file in `cases/`.
 9. **Try it on someone who has not seen the file**, a person or an agent, and ask when they recognised the crisis.
 10. **Record the AI opponent** with `tools/rival.py`. Its docstring explains how. Do it again for a case whose briefings or answers have changed. Do not touch up its forecasts.
 
-Without access to the sources, propose a case in an issue by its type and sources only, or send the file to the maintainer privately.
+To propose a case without giving it away, open a pull request in the repository of the cases. In an issue here, describe it by its type only.
 
 Do not add a case about a conflict that is still going on: its outcome cannot be scored.
 
