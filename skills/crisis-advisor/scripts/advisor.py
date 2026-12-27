@@ -205,10 +205,10 @@ def cmd_new(args):
         "so may yours. The crisis really happened. Names are changed, dates are "
         "withheld, and you get only what could be known at the time, in three stages.\n\n"
         "You hear what the ruler heard. Officers, envoys and ministers can be mistaken, too "
-        "sure of themselves or afraid to bring bad news. Where a source says that a report was "
-        "wrong, the file tells you after the game.\n\n"
-        "The ruler hears other advisers too, so your advice will not change history. "
-        "At the end you can set it against what was really done, see how good your "
+        "sure of themselves or afraid to bring bad news. If a report is known to have been "
+        "wrong, you will learn that at the end of the game.\n\n"
+        "The ruler hears other advisers too, and the final decision is the ruler's. "
+        "At the end you can set your advice against what was really done, see how good your "
         "forecasts were, and learn what pushed events one way or the other.\n\n"
         f"*{WAR_MEANS}*"
     )
@@ -320,7 +320,7 @@ def cmd_forecast(args):
 
 def guess_prompt(case):
     return (
-        f"## {case['title']} · before the file is opened\n\n"
+        f"## {case['title']} · before the reveal\n\n"
         "Which crisis do you think this was? Name the countries or the year, or say "
         "you do not know. If you recognised it, the score is shown but kept out of "
         "your record.",
@@ -542,7 +542,7 @@ def main(argv=None):
     p = sub.add_parser("forecast", help="record the chance of war and move on")
     p.add_argument("percent")
     p.set_defaults(run=cmd_forecast)
-    p = sub.add_parser("guess", help="name the crisis and open the file")
+    p = sub.add_parser("guess", help="name the crisis and see the debrief")
     p.add_argument("words", nargs="*")
     p.add_argument("--none", action="store_true", help="the player has no idea")
     p.set_defaults(run=cmd_guess)

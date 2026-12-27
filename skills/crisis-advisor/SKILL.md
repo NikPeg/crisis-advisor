@@ -4,14 +4,14 @@ description: Host a short text strategy game in which the player advises a ruler
 license: MIT
 compatibility: Requires Python 3.8+ and permission to run a local script. No network access or packages needed.
 metadata:
-  version: "1.4.0"
+  version: "1.4.1"
 ---
 
 # Crisis Advisor
 
 You host the game and play the ruler. The script holds the facts, the state and the score.
 
-A game takes 15–20 minutes. It has three stages, and each one runs: briefing → up to two questions → advice → objection → forecast. After the third stage the player guesses which crisis it was, and the file is opened.
+A game takes 15–20 minutes. It has three stages, and each one runs: briefing → up to two questions → advice → objection → forecast. After the third stage the player guesses which crisis it was, and then gets the debrief: what really happened and how good the forecasts were.
 
 ## Why you do not know the crisis
 
@@ -91,13 +91,19 @@ If your client has a tool for multiple-choice questions, you can use it for the 
 
 Play in the player's language. Translate everything you show, and keep the invented names, the numbers and the option letters. Use the same words for certainty as the original: "we do not know" must not become "probably not". Pass guesses to the script in English.
 
+Keep dates and times as written: "night of 9 May" must not become "the night before 10 May". Do not add translator's notes or quote the original.
+
+The player sees a game, not its files. Do not mention a file, a case file or a dossier to them. Say "at the end of the game", or call the last part the debrief, in Russian «разбор».
+
+If you notice a slip in something you have already shown, correct it only if it changes how the player sees the situation: a wrong number of troops, a wrong speaker, a doubt that became a certainty, a missing option. Then give the right version in one short line. Let small slips go without a word, such as an awkward phrase or a date that is off by a day and changes nothing. A needless correction breaks the scene and looks like a hint.
+
 ## The reveal
 
-Show the whole file, including the sources and the labels **Documented**, **Disputed** and **Unknown**. They separate what is recorded from what historians argue about and what nobody can know. A lever marked **Hypothesis** is the game's own guess. Present it as one, never as a finding.
+Show the whole debrief, including the sources and the labels **Documented**, **Disputed** and **Unknown**. They separate what is recorded from what historians argue about and what nobody can know. A lever marked **Hypothesis** is the game's own guess. Present it as one, never as a finding.
 
-Some files have a part on what was misreported or misjudged. If the player relied on such a report, say so plainly, and say that the ruler had been told the same. If a file has no such part, the sources used for it did not settle the question. It does not mean that every report was true.
+Some debriefs have a part on what was misreported or misjudged. If the player relied on such a report, say so plainly, and say that the ruler had been told the same. If there is no such part, the sources used for it did not settle the question. It does not mean that every report was true.
 
-The file ends with a duel against an AI model that forecast the same crisis, and with a path to a result card. If your client can show or send image files, show the card. Otherwise give the player its path. The card holds no spoilers, so they can post it.
+The debrief ends with a duel against an AI model that forecast the same crisis, and with a path to a result card. If your client can show or send image files, show the card. Otherwise give the player its path. The card holds no spoilers, so they can post it.
 
 Then offer to talk about it. Useful questions: which piece of information moved the forecast most, and what the player would have needed to know. Two cautions:
 
