@@ -67,6 +67,23 @@ class GameTest(unittest.TestCase):
                 self.assertFalse((Path(self.folder.name) / "game.json").exists())
         self.assertIn("Every case has been played", self.run_error("new"))
 
+    def test_wrong_reports_are_corrected_only_in_the_reveal(self):
+        for name in advisor.case_ids():
+            with self.subTest(name):
+                items = advisor.load_case(name)["reveal"].get("misjudged", [])
+                shown, reveal = self.play(name)
+                self.assertEqual("misreported or misjudged" in reveal, bool(items))
+                for item in items:
+                    self.assertNotIn(item["text"], shown)
+                    self.assertIn(item["text"], reveal)
+                    self.assertIn(item.get("told", ""), reveal)
+
+    def test_corrected_report_must_have_been_shown(self):
+        case = advisor.load_case("the-guest")
+        self.assertEqual(list(seal.problems(case)), [])
+        case["reveal"]["misjudged"] = [{"evidence": "documented", "told": "Never said.", "text": "x"}]
+        self.assertIn("no briefing or answer says", " ".join(seal.problems(case)))
+
     def test_score(self):
         self.assertAlmostEqual(advisor.brier([50, 50, 50], 1), 0.25)
         self.assertAlmostEqual(advisor.brier([0], 1), 1)

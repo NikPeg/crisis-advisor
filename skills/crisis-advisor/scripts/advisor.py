@@ -204,6 +204,9 @@ def cmd_new(args):
         "without it, and judge how likely war is. The other side may be bluffing, and "
         "so may yours. The crisis really happened. Names are changed, dates are "
         "withheld, and you get only what could be known at the time, in three stages.\n\n"
+        "You hear what the ruler heard. Officers, envoys and ministers can be mistaken, too "
+        "sure of themselves or afraid to bring bad news. Where a source says that a report was "
+        "wrong, the file tells you after the game.\n\n"
         "The ruler hears other advisers too, so your advice will not change history. "
         "At the end you can set it against what was really done, see how good your "
         "forecasts were, and learn what pushed events one way or the other.\n\n"
@@ -393,6 +396,13 @@ def result_card(case, case_id, forecasts, score, theirs, counted):
         return None
 
 
+def misjudged(items):
+    """Wrong reports and estimates, on either side, next to the words the player could have seen."""
+    for item in items:
+        told = f"Your side said: \u201c{item['told']}\u201d " if item.get("told") else ""
+        yield f"- **{item['evidence'].capitalize()}.** {told}{item['text']}"
+
+
 def cmd_guess(args):
     game, case = current_game()
     if game["stage"] < len(case["stages"]):
@@ -428,6 +438,8 @@ def cmd_guess(args):
             echoes.append(f"{number}. *Your own plan.* There is no record to set it against.")
     out.append("### Your advice against the record\n\n" + "\n".join(echoes))
     out.append("### What you could not see\n\n" + "\n".join(f"- {x}" for x in reveal["hidden"]))
+    if reveal.get("misjudged"):
+        out.append("### What was misreported or misjudged\n\n" + "\n".join(misjudged(reveal["misjudged"])))
     out.append(
         "### What turned it\n\n"
         + "\n".join(f"- **{t['evidence'].capitalize()}.** {t['text']}" for t in reveal["turning"])

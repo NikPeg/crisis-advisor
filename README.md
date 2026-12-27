@@ -12,10 +12,11 @@ You play in a chat with your AI agent, such as Claude Code. The agent hosts the 
 
 Once a war has started, it is easy to say that everyone should have seen it coming. If nothing happens, it is just as easy to say that it was all a bluff. Here you have to decide before you know the ending, with only what the ruler's side knew at the time.
 
-The other side may be lying about its strength or its plans. Moving troops to the border may be the only sensible answer, and it may also bring war closer. Giving way may settle the matter or invite the next demand. The game lets you try your judgment on real cases in three ways:
+The other side may be lying about its strength or its plans. Moving troops to the border may be the only sensible answer, and it may also bring war closer. Giving way may settle the matter or invite the next demand. The game lets you try your judgment on real cases in four ways:
 
 - **Forecast.** Give the chance of war three times as the crisis unfolds. This is your score. Claude has forecast the same crises, so you can try to beat it.
 - **Advise.** Threaten, strike, wait, bargain or give way. Your advice will not change history, but at the end you can set it against what the ruler really did.
+- **Find out which reports were wrong.** You hear what the ruler heard, and some of it may be mistaken, too confident or untrue. Where the sources show this, the file says so after the game.
 - **See what moved events.** After each game you get one or two levers, such as a threat that was believed or a truce that helped one side more than the other. Many of them work in both directions.
 
 A game takes 15–20 minutes. There are sixteen crises, from the 19th century to the 1990s. Some ended in war and some did not. The game does not count peace as a win or war as a loss: the score is only about how accurate your forecasts were.
@@ -84,11 +85,11 @@ Answer in your own words, in any language: "ask the second one", "tell him to st
 
 **The score measures your forecasts.** The [Brier score](https://en.wikipedia.org/wiki/Brier_score) is the mean squared distance between your forecasts and what happened. Zero is perfect, and always answering 50% gives 0.25.
 
-**You play against Claude Haiku 5.5.** It read the same briefings in advance and was told to judge by the text alone. When asked separately, it recognised every crisis, so it may have had an edge. Its mean Brier score is still only 0.21, a little better than a coin.
+**You play against Claude Haiku 5.5.** It read the same briefings in advance and was told to judge by the text alone. When asked separately, it recognised every crisis, so it may have had an edge. Its mean Brier score is still only 0.22, a little better than a coin, and [another run could change that](LIMITS.md#the-score).
 
 **You can post the result card.** It shows your score and how close each forecast came to the truth. It does not show which way you leaned, what happened or which crisis it was. Cards are saved in `~/.crisis-advisor/cards`, as a PNG if your computer can make one and as an SVG if not.
 
-**Explanations are labelled.** *Documented*, *disputed* and *unknown* tell you how firm each one is. *Hypothesis* marks the game's own guess about what could have changed the outcome. The sources are listed at the end of every game.
+**Explanations are labelled.** *Documented*, *disputed* and *unknown* tell you how firm each one is. *Hypothesis* marks the game's own guess about what moved events. The sources are listed at the end of every game.
 
 The game has [limits](LIMITS.md): what your score can and cannot tell you, and where the facts come from.
 

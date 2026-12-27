@@ -3,12 +3,14 @@
 
     python3 tools/rival.py ask FOLDER                 write four prompts
     python3 tools/rival.py store FOLDER "Model name"  put the answers into cases/
+    python3 tools/rival.py store FOLDER "Model name" CASE...  only into these cases
 
 Give each prompt to the model in a fresh conversation without other files or web
 access, and save its JSON reply next to it: 1.txt -> 1.json, ... guess.txt ->
 guess.json. Prompt 1 holds the first stage of every case, prompt 2 the first two, and
 so on, so no forecast can use a later stage. Which crisis it was is asked separately,
-and the player is told whether the model knew. Then run tools/seal.py.
+and the player is told whether the model knew. If the text of a few cases changed, ask
+about all of them again but store only those. Then run tools/seal.py.
 """
 
 import json
@@ -60,9 +62,15 @@ def ask(folder):
         (folder / f"{name}.txt").write_text(text + "\n", encoding="utf-8")
 
 
-def store(folder, model):
+def store(folder, model, only=()):
     reply = {n: json.loads((folder / f"{n}.json").read_text("utf-8")) for n in ("1", "2", "3", "guess")}
-    for number, (path, case) in cases().items():
+    found = cases()
+    unknown = set(only) - {path.stem for path, _ in found.values()}
+    if unknown:
+        sys.exit(f"No such case: {', '.join(sorted(unknown))}")
+    for number, (path, case) in found.items():
+        if only and path.stem not in only:
+            continue
         forecasts = [advisor.parse_percent(str(reply[s][number])) for s in "123"]
         guess = json.dumps(reply["guess"][number], ensure_ascii=False)  # a string or an object
         known = advisor.recognised(guess, case["reveal"]["recognised_by"])
@@ -77,7 +85,7 @@ def store(folder, model):
 if __name__ == "__main__":
     if sys.argv[1:2] == ["ask"] and len(sys.argv) == 3:
         ask(Path(sys.argv[2]))
-    elif sys.argv[1:2] == ["store"] and len(sys.argv) == 4:
-        store(Path(sys.argv[2]), sys.argv[3])
+    elif sys.argv[1:2] == ["store"] and len(sys.argv) >= 4:
+        store(Path(sys.argv[2]), sys.argv[3], sys.argv[4:])
     else:
         sys.exit(__doc__)

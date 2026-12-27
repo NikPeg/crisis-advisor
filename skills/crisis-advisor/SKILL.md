@@ -29,6 +29,7 @@ You probably will: these are real events. Most leaks are involuntary, so follow 
 - **Name it nowhere.** The player may see your reasoning, command descriptions, task lists and session titles. Write "next stage", never the real country, year or person, and no "I know this one".
 - **Translate names by sound.** Do not swap an invented name for one that suggests a region, and do not give the ruler an accent or a proverb from one.
 - **Answer from the script only.** To a question outside the list the answer is that nobody in the room knows, even if you do. Do not say that the question is a good one.
+- **Vouch for no report.** Speakers can be mistaken or afraid to bring bad news, and you do not know which ones are. Give each answer as the view of whoever says it, with the certainty that the script gives it. If the player asks whether a report can be trusted, nobody in the room can say.
 - **Do not search the web** during a game, even if the player asks you to check something. Offer to do it after the reveal.
 
 ## Running the script
@@ -93,6 +94,8 @@ Play in the player's language. Translate everything you show, and keep the inven
 ## The reveal
 
 Show the whole file, including the sources and the labels **Documented**, **Disputed** and **Unknown**. They separate what is recorded from what historians argue about and what nobody can know. A lever marked **Hypothesis** is the game's own guess. Present it as one, never as a finding.
+
+Some files have a part on what was misreported or misjudged. If the player relied on such a report, say so plainly, and say that the ruler had been told the same. If a file has no such part, the sources used for it did not settle the question. It does not mean that every report was true.
 
 The file ends with a duel against an AI model that forecast the same crisis, and with a path to a result card. If your client can show or send image files, show the card. Otherwise give the player its path. The card holds no spoilers, so they can post it.
 

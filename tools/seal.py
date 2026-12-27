@@ -65,6 +65,11 @@ def problems(case):
         yield "the real name of the crisis does not count as recognising it"
     if not {t["evidence"] for t in reveal["turning"]} <= LABELS:
         yield f"evidence must be one of {sorted(LABELS)}"
+    for item in reveal.get("misjudged", []):
+        if item["evidence"] not in LABELS:
+            yield f"evidence must be one of {sorted(LABELS)}"
+        if item.get("told", "") not in text:
+            yield f"no briefing or answer says '{item['told']}'"
     levers = reveal.get("levers", [])
     if not 1 <= len(levers) <= 2 or not {x["evidence"] for x in levers} <= LEVER_LABELS:
         yield f"a case has one or two levers, each marked as one of {sorted(LEVER_LABELS)}"

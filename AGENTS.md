@@ -55,14 +55,14 @@ Copy the structure of an existing file in `cases/`.
 
 1. **Prefer a crisis that few people would recognise**, between two states, with a clear outcome under the game's definition of war: regular forces on both sides and at least 1,000 killed in combat.
 2. **Change names and withhold dates, but do not change facts.** Invented names should not hint at the region. Round off numbers that would identify the crisis.
-3. **Show only what the ruler's side could know at that moment.** Everything learned later goes into `hidden`.
+3. **Show only what the ruler's side could know at that moment.** Everything learned later goes into `hidden`. If a source says that the ruler was misinformed, write the report as he received it, without a hint that it is wrong, and correct it in `misjudged`. The same field is for overconfidence and wrong estimates on either side. `told` quotes words from a briefing or an answer, and `seal.py` checks that they are there. Do not invent a deception: leave the field out if no source describes one.
 4. **Include signals in both directions** at each stage. If a reader can tell the ending from the tone, rewrite it.
 5. **Offer options that a serious adviser could defend.** Each needs an objection and an `echo` that says what the record shows. If the record is silent, say so. At every stage at least one option must use, threaten or prepare force, and at least one must not. Mark the first kind with `"force": true`; `seal.py` checks this. Make both kinds equally serious, with objections of equal weight.
 6. **Label every explanation**: `documented`, `disputed` or `unknown`. An outcome that followed an action was not necessarily caused by it.
 7. **Add one or two levers**: what moved events or could have moved them, by whom, and in which direction. Include what raised the risk or paid off as well as what lowered it, and say so when a lever works both ways. Mark a lever `documented` or `disputed` only if a listed source says so. If you see it only with hindsight, mark it `hypothesis`. Pick the ones that matter most: the player wants a page, not a treatise.
 8. **List only sources you have read**, and check each number against them.
 9. **Try it on someone who has not seen the file**, a person or an agent, and ask when they recognised the crisis.
-10. **Record the AI opponent** with `tools/rival.py`. Its docstring explains how. Do not touch up its forecasts.
+10. **Record the AI opponent** with `tools/rival.py`. Its docstring explains how. Do it again for a case whose briefings or answers have changed. Do not touch up its forecasts.
 
 Without access to the sources, propose a case in an issue by its type and sources only, or send the file to the maintainer privately.
 
