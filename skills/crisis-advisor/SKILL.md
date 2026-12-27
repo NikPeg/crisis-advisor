@@ -4,7 +4,7 @@ description: Host a short text strategy game in which the player advises a ruler
 license: MIT
 compatibility: Requires Python 3.8+ and permission to run a local script. No network access or packages needed.
 metadata:
-  version: "1.3.0"
+  version: "1.4.0"
 ---
 
 # Crisis Advisor
