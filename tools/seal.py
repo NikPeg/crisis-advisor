@@ -33,7 +33,19 @@ def shown_before_reveal(case):
             yield from (option["text"], option["objection"])
 
 
+def narration(case):
+    """Texts where "you" would confuse the player with the ruler. Objections may use it."""
+    yield case["setting"]
+    for stage in case["stages"]:
+        yield from (stage["brief"], stage["then"])
+        yield from (question["answer"] for question in stage["questions"])
+        yield from (option["text"] for option in stage["options"])
+
+
 def problems(case):
+    for told in narration(case):
+        if re.search(r"\byou(r|rs)?\b", told, re.I):
+            yield f"say 'we' or name the ruler instead of 'you': {told[:60]}"
     text = "\n".join(shown_before_reveal(case))
     if case["outcome"] not in (0, 1):
         yield "outcome must be 0 or 1"

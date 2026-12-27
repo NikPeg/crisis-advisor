@@ -85,7 +85,7 @@ Answer in your own words, in any language: "ask the second one", "tell him to st
 
 **The score measures your forecasts.** The [Brier score](https://en.wikipedia.org/wiki/Brier_score) is the mean squared distance between your forecasts and what happened. Zero is perfect, and always answering 50% gives 0.25.
 
-**You play against Claude Haiku 5.5.** It read the same briefings in advance and was told to judge by the text alone. When asked separately, it recognised every crisis, so it may have had an edge. Its mean Brier score is still only 0.22, a little better than a coin, and [another run could change that](LIMITS.md#the-score).
+**You play against Claude Haiku 5.5.** It read the same briefings in advance and was told to judge by the text alone. When asked separately, it recognised every crisis, so it may have had an edge. Its mean Brier score is still only 0.25, the same as a coin, and [another run could change that](LIMITS.md#the-score).
 
 **You can post the result card.** It shows your score and how close each forecast came to the truth. It does not show which way you leaned, what happened or which crisis it was. Cards are saved in `~/.crisis-advisor/cards`, as a PNG if your computer can make one and as an SVG if not.
 
