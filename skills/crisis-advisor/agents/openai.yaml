@@ -1,0 +1,4 @@
+interface:
+  display_name: "Crisis Advisor"
+  short_description: "Advise a ruler in a real, disguised crisis"
+  default_prompt: "Use $crisis-advisor to start a new crisis."

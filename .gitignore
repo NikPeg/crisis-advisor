@@ -1,0 +1,5 @@
+__pycache__/
+.crisis-advisor/
+.DS_Store
+# The answers: a separate repository, see AGENTS.md
+/cases/

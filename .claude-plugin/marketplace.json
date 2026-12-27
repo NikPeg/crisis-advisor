@@ -1,0 +1,15 @@
+{
+  "name": "crisis-advisor",
+  "owner": {
+    "name": "NikPeg",
+    "url": "https://github.com/NikPeg"
+  },
+  "description": "Install Crisis Advisor as a Claude Code plugin.",
+  "plugins": [
+    {
+      "name": "crisis-advisor",
+      "source": "./",
+      "description": "A text strategy game: advise a ruler in a real but disguised crisis, forecast the chance of war, then see what happened."
+    }
+  ]
+}

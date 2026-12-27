@@ -1,0 +1,17 @@
+{
+  "name": "crisis-advisor",
+  "plugins": [
+    {
+      "name": "crisis-advisor",
+      "source": {
+        "source": "local",
+        "path": "./"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    }
+  ]
+}

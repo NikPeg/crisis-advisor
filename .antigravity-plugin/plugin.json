@@ -1,0 +1,24 @@
+{
+  "name": "crisis-advisor",
+  "version": "1.1.0",
+  "description": "A text strategy game: advise a ruler in a real but disguised crisis, forecast the chance of war, then see what happened.",
+  "author": {
+    "name": "NikPeg",
+    "url": "https://github.com/NikPeg"
+  },
+  "homepage": "https://github.com/NikPeg/crisis-advisor",
+  "repository": "https://github.com/NikPeg/crisis-advisor",
+  "license": "MIT",
+  "keywords": [
+    "game",
+    "forecasting",
+    "history",
+    "strategy",
+    "calibration"
+  ],
+  "displayName": "Crisis Advisor",
+  "suggestedPrompts": [
+    "Start a new crisis in Crisis Advisor"
+  ],
+  "category": "Productivity"
+}
