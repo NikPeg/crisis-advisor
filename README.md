@@ -1,6 +1,8 @@
+![A king holds a weak hand of cards while his rival smiles and moves soldiers across the map](docs/banner.jpg)
+
 # Crisis Advisor
 
-Two countries are close to war, and you advise one of the rulers. You ask questions, say what to do and judge how likely war is. The names are invented, but the crisis really happened. At the end you find out which one it was and how it ended.
+Two countries are in a crisis, and you advise one of the rulers. You ask questions, say what to do and judge how likely war is. The names are invented, but the crisis really happened. At the end you find out which one it was and how it ended.
 
 You play in a chat with your AI agent, such as Claude Code. The agent hosts the game and speaks for the ruler, and you do the thinking.
 
@@ -8,15 +10,15 @@ You play in a chat with your AI agent, such as Claude Code. The agent hosts the 
 
 ## Why play
 
-Once a war has started, it is easy to say that everyone should have seen it coming. Here you have to say it before you know the ending, with only what the ruler's side knew at the time.
+Once a war has started, it is easy to say that everyone should have seen it coming. If nothing happens, it is just as easy to say that it was all a bluff. Here you have to decide before you know the ending, with only what the ruler's side knew at the time.
 
-The question behind the game is when a quarrel between states turns into a war, and what could have stopped it. You get at it in three ways:
+The other side may be lying about its strength or its plans. Moving troops to the border may be the only sensible answer, and it may also bring war closer. Giving way may settle the matter or invite the next demand. The game lets you try your judgment on real cases in three ways:
 
 - **Forecast.** Give the chance of war three times as the crisis unfolds. This is your score. Claude has forecast the same crises, so you can try to beat it.
-- **Advise.** Look for a way through the crisis. Your advice will not change history, but at the end you can set it against what the ruler really did.
-- **See what could have been moved.** After each game you get one or two levers, such as a truce that somebody checks, or a way to back down without losing face.
+- **Advise.** Threaten, strike, wait, bargain or give way. Your advice will not change history, but at the end you can set it against what the ruler really did.
+- **See what moved events.** After each game you get one or two levers, such as a threat that was believed or a truce that helped one side more than the other. Many of them work in both directions.
 
-A game takes 15–20 minutes. There are sixteen crises, from the 19th century to the 1990s. Some ended in war and some did not.
+A game takes 15–20 minutes. There are sixteen crises, from the 19th century to the 1990s. Some ended in war and some did not. The game does not count peace as a win or war as a loss: the score is only about how accurate your forecasts were.
 
 ## Who might like it
 

@@ -43,10 +43,12 @@ def problems(case):
         if [q["key"] for q in stage["questions"]] != ["1", "2", "3", "4"]:
             yield f"stage {number}: questions must be numbered 1 to 4"
         keys = [o["key"] for o in stage["options"]]
-        if keys != list("ABCD")[: len(keys)] or len(keys) < 3:
-            yield f"stage {number}: options must be A, B, C and optionally D"
+        if keys != list("ABCDE")[: len(keys)] or len(keys) < 3:
+            yield f"stage {number}: options must be A, B, C and optionally D and E"
         if not all(o["echo"] and o["objection"] for o in stage["options"]):
             yield f"stage {number}: every option needs an objection and an echo"
+        if {bool(o.get("force")) for o in stage["options"]} != {True, False}:
+            yield f"stage {number}: offer both an option with force and one without"
         if bool(stage["then"]) != (number < 3):
             yield f"stage {number}: only the first two stages have a 'then'"
     if re.search(r"\b1[789]\d\d\b|\b20\d\d\b", text):

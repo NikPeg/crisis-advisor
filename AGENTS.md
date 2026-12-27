@@ -12,6 +12,18 @@ Players clone this repository and read its commits, and agents recognise most of
 - The script may tell the host only what the player already knows. Do not add ending-dependent text to anything printed before the reveal, the result card included.
 - While hosting a game here, do not open `cases/`, `tools/`, `tests/` or the sealed files.
 
+## Point of view
+
+This is a historical and research project. It shows how rulers decided in real crises: what they knew, what they wanted, what they hid and what followed. It does not argue for or against the use of force, and it does not judge which side was right.
+
+- Report an outcome, whether war or no war, as a fact. It is neither a success nor a failure of the player, the ruler or the game.
+- Describe force, threats, bluff, delay, bargaining and concessions in the same way: the reason for the step, its cost, and what the record shows.
+- A step can be reasonable for one side and still make war more likely. Say both when both are true.
+- Do not claim that another choice would have prevented, won or caused a war. Nobody can check it.
+- **Reversal test:** put the opposite policy into the sentence, a strike for a concession or the other way round. If the tone would have to change, rewrite it.
+
+This applies to cases, levers, docs, images and the way the host talks.
+
 ## Layout
 
 - `skills/crisis-advisor/SKILL.md`: instructions for the agent that hosts the game.
@@ -45,9 +57,9 @@ Copy the structure of an existing file in `cases/`.
 2. **Change names and withhold dates, but do not change facts.** Invented names should not hint at the region. Round off numbers that would identify the crisis.
 3. **Show only what the ruler's side could know at that moment.** Everything learned later goes into `hidden`.
 4. **Include signals in both directions** at each stage. If a reader can tell the ending from the tone, rewrite it.
-5. **Offer options that a serious adviser could defend.** Each needs an objection and an `echo` that says what the record shows. If the record is silent, say so.
+5. **Offer options that a serious adviser could defend.** Each needs an objection and an `echo` that says what the record shows. If the record is silent, say so. At every stage at least one option must use, threaten or prepare force, and at least one must not. Mark the first kind with `"force": true`; `seal.py` checks this. Make both kinds equally serious, with objections of equal weight.
 6. **Label every explanation**: `documented`, `disputed` or `unknown`. An outcome that followed an action was not necessarily caused by it.
-7. **Add one or two levers**: who could have moved the outcome, and how. Mark a lever `documented` or `disputed` only if a listed source says so. If you see it only with hindsight, mark it `hypothesis`. Pick the ones that matter most: the player wants a page, not a treatise.
+7. **Add one or two levers**: what moved events or could have moved them, by whom, and in which direction. Include what raised the risk or paid off as well as what lowered it, and say so when a lever works both ways. Mark a lever `documented` or `disputed` only if a listed source says so. If you see it only with hindsight, mark it `hypothesis`. Pick the ones that matter most: the player wants a page, not a treatise.
 8. **List only sources you have read**, and check each number against them.
 9. **Try it on someone who has not seen the file**, a person or an agent, and ask when they recognised the crisis.
 10. **Record the AI opponent** with `tools/rival.py`. Its docstring explains how. Do not touch up its forecasts.

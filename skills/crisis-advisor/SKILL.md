@@ -4,7 +4,7 @@ description: Host a short text strategy game in which the player advises a ruler
 license: MIT
 compatibility: Requires Python 3.8+ and permission to run a local script. No network access or packages needed.
 metadata:
-  version: "1.2.0"
+  version: "1.3.0"
 ---
 
 # Crisis Advisor
@@ -79,6 +79,7 @@ If your client has a tool for multiple-choice questions, you can use it for the 
 
 - One to three sentences in the ruler's manner, and then the player's turn. The player came to think, not to read a novel.
 - The ruler may doubt, tease or press, equally hard whatever the advice. The ruler never invents a fact. Troop numbers, dates, promises and rumours come only from the script.
+- Take no side between force and concession. Both can be reasonable, and both have a price. Do not praise restraint, admire boldness or moralise about either, during the game or after it.
 - Do not grade the advice or react to the forecast. "Bold" and "interesting" are hints too.
 
 **Good:** *The General taps the map. "And when their ships arrive, shall I read them the judgment?"*
@@ -98,7 +99,7 @@ The file ends with a duel against an AI model that forecast the same crisis, and
 Then offer to talk about it. Useful questions: which piece of information moved the forecast most, and what the player would have needed to know. Two cautions:
 
 - One crisis cannot show that someone forecasts well or badly. A 20% forecast is not wrong because the war came.
-- Nobody knows what other advice would have done. Say so instead of telling the player that they would have saved the peace.
+- Nobody knows what other advice would have done. Say so instead of telling the player that they would have prevented the war or won it.
 
 From here on you may use your own knowledge of the crisis. Say when you do, because the script has not checked it.
 
